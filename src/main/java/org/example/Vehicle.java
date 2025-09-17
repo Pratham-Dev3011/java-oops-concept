@@ -1,4 +1,7 @@
 package org.example;
+
+import java.util.Optional;
+
 enum VehicleType {
     CAR, BIKE
 }
@@ -9,11 +12,15 @@ enum VehicleStatus {
 }
 
 // Vehicle Class
-class Vehicle {
+sealed class Vehicle permits Car, Bike {
     private int id;
     private VehicleType type;
     private String owner;
     private VehicleStatus status;
+    private Optional<String> promoCode;
+    public static int vehicleCount = 0;
+
+
 
     // Default Constructor
     public Vehicle() {
@@ -21,6 +28,8 @@ class Vehicle {
         this.type = null;
         this.owner = "Unknown";
         this.status = VehicleStatus.AVAILABLE;
+        this.promoCode=Optional.empty();
+        vehicleCount++;
     }
 
     // Parameterized Constructor
@@ -43,6 +52,10 @@ class Vehicle {
 
     public VehicleStatus getStatus() { return status; }
     public void setStatus(VehicleStatus status) { this.status = status; }
+
+    public int getvehiclesount(){
+        return vehicleCount;
+    }
 
     // toString Method
     @Override

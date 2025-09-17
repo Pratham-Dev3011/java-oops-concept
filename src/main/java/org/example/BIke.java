@@ -1,8 +1,8 @@
 package org.example;
 
-class Bike extends Vehicle implements Bookable {
+final class Bike extends Vehicle implements Bookable {
     public Bike(int id, String owner) {
-        super(id, VehicleType.BIKE, owner, VehicleStatus.AVAILABLE);
+        super(id, VehicleType.BIKE, owner, VehicleStatus.AVAILABLE); vehicleCount++;
     }
 
     public void helmetRequired() {

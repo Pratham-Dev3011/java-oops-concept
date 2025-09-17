@@ -3,13 +3,15 @@ package org.example;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {
-        // Default Vehicle
-        Vehicle v1 = new Vehicle();
-        System.out.println(v1);
+        public static void main(String[] args) {
+            Car car = new Car(2, "Bob");
+            car.airCondition();
+            car.book();
+            System.out.println(car);
 
-        // Parameterized Vehicle
-        Vehicle v2 = new Vehicle(1, VehicleType.CAR, "Alice", VehicleStatus.AVAILABLE);
-        System.out.println(v2);
+            Bike bike = new Bike(3, "Alice");
+            bike.helmetRequired();
+            bike.book();
+            System.out.println(bike);
+        }
     }
-}

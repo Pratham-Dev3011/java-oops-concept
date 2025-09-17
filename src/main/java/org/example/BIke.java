@@ -1,6 +1,6 @@
 package org.example;
 
-final class Bike extends Vehicle implements Bookable {
+final class Bike extends Vehicle implements Bookable, vehicalAction {
     public Bike(int id, String owner) {
         super(id, VehicleType.BIKE, owner, VehicleStatus.AVAILABLE); vehicleCount++;
     }
@@ -13,5 +13,9 @@ final class Bike extends Vehicle implements Bookable {
     public void book() {
         setStatus(VehicleStatus.BOOKED);
         System.out.println("Bike booked successfully for " + getOwner());
+    }
+    @Override
+    public void preform() {
+        System.out.println("Bike is performing an action.");
     }
 }
